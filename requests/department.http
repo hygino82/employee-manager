@@ -1,0 +1,27 @@
+### Listar departamentos paginados
+GET http://localhost:8080/api/department
+
+### Listar departamentos
+GET http://localhost:8080/api/department/list
+
+### Buscar departamento por ID
+GET http://localhost:8080/api/department/1
+
+### Criar departamento
+POST http://localhost:8080/api/department
+Content-Type: application/json
+
+{
+  "name": "Tecnologia da Informação"
+}
+
+### Atualizar departamento
+PUT http://localhost:8080/api/department/1
+Content-Type: application/json
+
+{
+  "name": "TI"
+}
+
+### Excluir departamento
+DELETE http://localhost:8080/api/department/1
