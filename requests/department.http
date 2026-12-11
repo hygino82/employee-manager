@@ -12,15 +12,15 @@ POST http://localhost:8080/api/department
 Content-Type: application/json
 
 {
-  "name": "Tecnologia da Informação"
+  "name": "TI"
 }
 
 ### Atualizar departamento
-PUT http://localhost:8080/api/department/1
+PUT http://localhost:8080/api/department/6
 Content-Type: application/json
 
 {
-  "name": "TI"
+  "name": "Atendimento"
 }
 
 ### Excluir departamento
