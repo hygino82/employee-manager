@@ -18,13 +18,19 @@ Content-Type: application/json
 }
 
 ### Atualizar funcionário
-PUT {{baseUrl}}/employee/1
+PUT {{baseUrl}}/employee/4
 Content-Type: application/json
 
 {
   "name": "João Silva",
-  "email": "joao.silva@example.com"
+  "email": "joao.silva@example.com",
+  "salary": 5500.00,
+  "departmentId": 1
 }
 
 ### Excluir funcionário
 DELETE {{baseUrl}}/employee/1
+
+
+### Buscar funcionário por departamento
+GET {{baseUrl}}/employee/department?name=Vendas

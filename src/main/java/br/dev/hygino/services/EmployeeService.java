@@ -82,4 +82,9 @@ public class EmployeeService implements IService<RequestEmployeeDto, ResponseEmp
     public void remove(Long id) {
         employeeRepository.deleteById(id);
     }
+
+    @Transactional(readOnly = true)
+    public List<ResponseEmployeeDto> getPageByDepartment(String name) {
+        return employeeRepository.getPageByDepartment(name);
+    }
 }

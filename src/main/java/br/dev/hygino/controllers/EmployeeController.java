@@ -68,4 +68,9 @@ public class EmployeeController implements IController<RequestEmployeeDto, Respo
         employeeService.remove(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("department")
+    public ResponseEntity<List<ResponseEmployeeDto>> getListByDepartment(@RequestParam String name) {
+        return ResponseEntity.ok(employeeService.getPageByDepartment(name));
+    }
 }
