@@ -21,5 +21,5 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 			on d.id = e.department_id
 			where d.name = :name
 			""")
-	List<ResponseEmployeeDto> getPageByDepartment(@Param("name") String name);
+	List<ResponseEmployeeDto> getListByDepartment(@Param("name") String name);
 }

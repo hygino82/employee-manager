@@ -12,7 +12,7 @@ POST http://localhost:8080/api/department
 Content-Type: application/json
 
 {
-  "name": "TI"
+  "name": "Limpeza"
 }
 
 ### Atualizar departamento

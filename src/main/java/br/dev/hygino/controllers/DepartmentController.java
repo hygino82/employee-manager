@@ -19,53 +19,99 @@ import org.springframework.web.bind.annotation.RestController;
 import br.dev.hygino.dtos.RequestDepartmentDto;
 import br.dev.hygino.dtos.ResponseDepartmentDto;
 import br.dev.hygino.services.DepartmentService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/department")
 @RequiredArgsConstructor
-public class DepartmentController implements IController<RequestDepartmentDto, ResponseDepartmentDto> {
+@Tag(name = "Departments", description = "Gerenciamento de departamentos")
+public class DepartmentController
+                implements IController<RequestDepartmentDto, ResponseDepartmentDto> {
 
-    private final DepartmentService departmentService;
+        private final DepartmentService departmentService;
 
-    @Override
-    @PostMapping
-    public ResponseEntity<ResponseDepartmentDto> insert(@RequestBody @Valid RequestDepartmentDto dto) {
-        return ResponseEntity.created(URI.create("/api/department/" + departmentService.insert(dto).id()))
-                .body(departmentService.insert(dto));
-    }
+        @Override
+        @PostMapping
+        @Operation(summary = "Cadastrar departamento", description = "Cadastra um novo departamento.")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "201", description = "Departamento cadastrado com sucesso"),
+                        @ApiResponse(responseCode = "400", description = "Dados inválidos")
+        })
+        public ResponseEntity<ResponseDepartmentDto> insert(
+                        @Valid @RequestBody RequestDepartmentDto dto) {
 
-    @Override
-    @PutMapping("/{id}")
-    public ResponseEntity<ResponseDepartmentDto> update(@PathVariable Long id,
-            @Valid @RequestBody RequestDepartmentDto dto) {
-        return ResponseEntity.ok(departmentService.update(id, dto));
-    }
+                ResponseDepartmentDto response = departmentService.insert(dto);
 
-    @Override
-    @GetMapping("/{id}")
-    public ResponseEntity<ResponseDepartmentDto> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(departmentService.findById(id));
-    }
+                return ResponseEntity
+                                .created(URI.create("/api/department/" + response.id()))
+                                .body(response);
+        }
 
-    @Override
-    @GetMapping("list")
-    public ResponseEntity<List<ResponseDepartmentDto>> getList() {
-        return ResponseEntity.ok(departmentService.getList());
-    }
+        @Override
+        @PutMapping("/{id}")
+        @Operation(summary = "Atualizar departamento", description = "Atualiza os dados de um departamento existente.")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "200", description = "Departamento atualizado"),
+                        @ApiResponse(responseCode = "404", description = "Departamento não encontrado"),
+                        @ApiResponse(responseCode = "400", description = "Dados inválidos")
+        })
+        public ResponseEntity<ResponseDepartmentDto> update(
+                        @Parameter(description = "ID do departamento", example = "1") @PathVariable Long id,
+                        @Valid @RequestBody RequestDepartmentDto dto) {
 
-    @Override
-    @GetMapping
-    public ResponseEntity<Page<ResponseDepartmentDto>> getPage(Pageable pageable,
-            @RequestParam(defaultValue = "") String name) {
-        return ResponseEntity.ok(departmentService.getPage(pageable, name));
-    }
+                return ResponseEntity.ok(departmentService.update(id, dto));
+        }
 
-    @Override
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> remove(@PathVariable Long id) {
-        departmentService.remove(id);
-        return ResponseEntity.noContent().build();
-    }
+        @Override
+        @GetMapping("/{id}")
+        @Operation(summary = "Buscar departamento por ID", description = "Retorna os dados de um departamento específico.")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "200", description = "Departamento encontrado"),
+                        @ApiResponse(responseCode = "404", description = "Departamento não encontrado")
+        })
+        public ResponseEntity<ResponseDepartmentDto> findById(
+                        @Parameter(description = "ID do departamento", example = "1") @PathVariable Long id) {
+
+                return ResponseEntity.ok(departmentService.findById(id));
+        }
+
+        @Override
+        @GetMapping("/list")
+        @Operation(summary = "Listar departamentos", description = "Retorna todos os departamentos cadastrados.")
+        @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso")
+        public ResponseEntity<List<ResponseDepartmentDto>> getList() {
+                return ResponseEntity.ok(departmentService.getList());
+        }
+
+        @Override
+        @GetMapping
+        @Operation(summary = "Consultar departamentos paginados", description = "Retorna departamentos com paginação e filtro opcional por nome.")
+        @ApiResponse(responseCode = "200", description = "Página retornada com sucesso")
+        public ResponseEntity<Page<ResponseDepartmentDto>> getPage(
+                        @Parameter(description = "Configurações de paginação") Pageable pageable,
+                        @Parameter(description = "Filtrar departamentos pelo nome", example = "TI") @RequestParam(defaultValue = "") String name) {
+
+                return ResponseEntity.ok(departmentService.getPage(pageable, name));
+        }
+
+        @Override
+        @DeleteMapping("/{id}")
+        @Operation(summary = "Excluir departamento", description = "Remove um departamento pelo seu identificador.")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "204", description = "Departamento removido com sucesso"),
+                        @ApiResponse(responseCode = "404", description = "Departamento não encontrado")
+        })
+        public ResponseEntity<Void> remove(
+                        @Parameter(description = "ID do departamento", example = "1") @PathVariable Long id) {
+
+                departmentService.remove(id);
+
+                return ResponseEntity.noContent().build();
+        }
 }

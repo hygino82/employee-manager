@@ -33,4 +33,4 @@ DELETE {{baseUrl}}/employee/1
 
 
 ### Buscar funcionário por departamento
-GET {{baseUrl}}/employee/department?name=Vendas
+GET {{baseUrl}}/employee/department?name=Human Resources

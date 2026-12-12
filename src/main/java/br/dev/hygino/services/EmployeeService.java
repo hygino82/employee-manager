@@ -84,7 +84,7 @@ public class EmployeeService implements IService<RequestEmployeeDto, ResponseEmp
     }
 
     @Transactional(readOnly = true)
-    public List<ResponseEmployeeDto> getPageByDepartment(String name) {
-        return employeeRepository.getPageByDepartment(name);
+    public List<ResponseEmployeeDto> getListByDepartment(String name) {
+        return employeeRepository.getListByDepartment(name);
     }
 }
